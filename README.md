@@ -1,71 +1,67 @@
-# 👨‍💻 EigenFaces: Face Recognition using Principal Component Analysis (PCA)
+# EigenFaces: Face Recognition using Principal Component Analysis
 
-This repository contains the complete implementation of the classic **EigenFaces** face recognition algorithm, developed as an exercise for the "Mathematics for Machine Learning" (M4ML) course. The algorithm leverages **Principal Component Analysis (PCA)** to achieve dimensionality reduction and extract the most distinct features from a set of face images, thereby modeling the **"Face Space"**.
+An implementation of the EigenFaces face recognition algorithm, developed for the *Mathematics for Machine Learning* (M4ML) course. The method applies **Principal Component Analysis (PCA)** to reduce the dimensionality of face images and extract their most discriminative features, modelling a low-dimensional **face space** in which recognition is performed.
 
----
+## Overview
 
-## 🎯 Project Overview and Data
+The project models the subspace of face images and uses it to solve the **face identification** problem: given an unseen image, determine which person in the training set it belongs to.
 
-The main goal of this project was to model the subspace of valid face images and solve the **Face Identification** problem.
+### Dataset
 
-* **Dataset:** ORL Face Database (common for EigenFaces exercises).
-* **Image Dimensions:** $112 \times 92$ pixels (Grayscale).
-* **Size:** 40 persons (classes) with 10 images per person (Total: 400 images).
+| Property | Value |
+| --- | --- |
+| Source | ORL Face Database |
+| Image size | 112 × 92 pixels, grayscale |
+| Subjects (classes) | 40 |
+| Images per subject | 10 |
+| Total images | 400 |
 
----
-
-## 🛠️ Implementation Steps
-
-The project follows the standard EigenFaces methodology across several key phases, emphasizing the mathematical underpinnings required for Machine Learning.
+## Methodology
 
 ### 1. Data Preprocessing and Storage
 
-* Conversion of the original PGM-format images into PNG-format using the OpenCV Python library.
-* Storage of the face image database in three optimized **NumPy array** shapes:
-    * **4D Volume:** $112 \times 92 \times 10 \times 40$ (Height x Width x NumImagesPerClass x TotalClasses).
-    * **3D Volume:** $10304 \times 10 \times 40$ (Image\_vector x NumImagesPerClass x TotalClasses).
-    * **2D Matrix:** $10304 \times 400$ (Image\_vector x TotalImages).
+- The original PGM images are converted to PNG using OpenCV.
+- The database is stored as NumPy arrays in three shapes:
+  - **4D volume:** $112 \times 92 \times 10 \times 40$ (height × width × images per class × classes)
+  - **3D volume:** $10304 \times 10 \times 40$ (image vector × images per class × classes)
+  - **2D matrix:** $10304 \times 400$ (image vector × total images)
 
-### 2. Data Partitioning (Train/Test Split)
+### 2. Train/Test Split
 
-* The dataset is split into training and test sets by controlling the number of training images per person using the parameter $t$.
-    * Example: $t=0.7$ results in 7 training images and 3 test images per person.
+- The dataset is divided into training and test sets using the parameter $t$, which sets the fraction of images per subject used for training.
+- For example, $t = 0.7$ yields 7 training images and 3 test images per subject.
 
-### 3. Centering the Database (Mean Face)
+### 3. Mean Centering
 
-* Calculation of the **Mean Face** ($\vec{m}$) using the Training set.
-* Normalization of both the training and test data by subtracting the Mean Face from every image column-vector $\vec{f}$.
-    * The column-vector of the face after normalization is $\vec{f}_{m}$.
+- The **mean face** $\vec{m}$ is computed from the training set.
+- The mean face is subtracted from every image column vector $\vec{f}$ in both the training and test sets, giving the centered vector $\vec{f}_{m}$.
 
-### 4. Computing EigenFaces (PCA)
+### 4. Computing the EigenFaces
 
-* The goal is to find the **eigenvectors** of the covariance matrix of the data. The EigenFaces are the eigenvectors of the covariance matrix of face images.
-* **Technique:** **Singular Value Decomposition (SVD)** is applied to the centered 2D training matrix $\mathbf{A}$ ($D \times N$). 
-* The $p$ eigenvectors corresponding to the largest eigenvalues/singular values are defined as the **EigenFaces**.
+- The EigenFaces are the eigenvectors of the covariance matrix of the centered face images.
+- They are obtained by applying **Singular Value Decomposition (SVD)** to the centered training matrix $\mathbf{A}$ ($D \times N$).
+- The $p$ eigenvectors associated with the largest singular values are retained as the EigenFaces.
 
 ### 5. Projection and Recognition
 
-* Selection of the top-$p$ EigenFaces to construct a projection matrix $\mathbf{W}^T$.
-* Projection of the centered data into the $p$-dimensional **eigenface space**.
-* **Identification:** A test face is identified as the training face whose projection in the $p$-space is closest.
-* **Distance Metrics:** The distance matrix "Dist" is computed using **Euclidean distance** and **Cosine similarity**.
-* **Evaluation:** The **Recognition Rate** is computed as the number of correctly identified Test faces divided by the total number of Test faces.
+- The top $p$ EigenFaces form the projection matrix $\mathbf{W}^T$.
+- Centered training and test data are projected into the $p$-dimensional face space.
+- **Identification:** each test face is assigned the identity of the nearest training face in the projected space.
+- **Distance metrics:** the distance matrix is computed using both **Euclidean distance** and **cosine similarity**.
+- **Evaluation:** the **recognition rate** is the number of correctly identified test faces divided by the total number of test faces.
 
 ### 6. Face Reconstruction
 
-* Faces are reconstructed from their lower-dimensional projections $\mathbf{F}_{transformed}$.
-* The reconstructed face vector is $\hat{F}_{init}=F_{mean}+WF_{transformed}$.
-* The **Total Reconstruction Error** for all test faces is calculated using the squared Frobenius norm.
+- Faces are reconstructed from their projections $\mathbf{F}_{transformed}$ as $\hat{F}_{init} = F_{mean} + W F_{transformed}$.
+- The **total reconstruction error** over all test faces is measured with the squared Frobenius norm.
 
----
+## Technologies
 
-## 🚀 Technologies
+- **Python**
+- **NumPy** — linear algebra operations (SVD, array manipulation)
+- **OpenCV** (`cv2`) — image input/output and format conversion
+- **Matplotlib** — visualization of the mean face, EigenFaces and distance heatmaps
 
-* **Python**
-* **NumPy:** Essential for Linear Algebra operations (SVD, array manipulation).
-* **OpenCV (`cv2`):** Used for image file handling.
-* **Matplotlib:** Used for visualizing results (Mean Face, EigenFaces, Distance Heatmaps).
+## Author
 
----
-
-**© 2025 Konstantinos Kotsaras.**
+Konstantinos Kotsaras, 2025
