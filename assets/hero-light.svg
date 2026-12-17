@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="t">
+<title id="t">EigenFaces: face recognition with Principal Component Analysis</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif}
+.a{animation:d 16s ease-in-out infinite alternate}.b{animation:d 20s ease-in-out infinite alternate-reverse}.c{animation:d 24s ease-in-out infinite alternate}
+@keyframes d{from{transform:translate(-50px,-8px)}to{transform:translate(60px,14px)}}
+@media (prefers-reduced-motion:reduce){.a,.b,.c{animation:none}}
+</style>
+<defs><clipPath id="r"><rect width="1200" height="400" rx="28"/></clipPath><filter id="f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+<linearGradient id="g" x1="0" x2="1"><stop stop-color="#60a5fa"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<linearGradient id="h" x1="0" x2="1"><stop stop-color="#2563eb"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs>
+<g clip-path="url(#r)"><rect width="1200" height="400" fill="#f8f7ff"/>
+<g filter="url(#f)" opacity=".45"><ellipse class="a" cx="230" cy="40" rx="270" ry="110" fill="#3b82f6"/><ellipse class="b" cx="620" cy="20" rx="300" ry="120" fill="#8b5cf6"/><ellipse class="c" cx="1010" cy="50" rx="260" ry="110" fill="#06b6d4"/></g>
+<text x="600" y="176" font-size="84" font-weight="700" letter-spacing="-2" text-anchor="middle" fill="url(#h)">EigenFaces</text>
+<text x="600" y="230" font-size="26" text-anchor="middle" fill="#1e1b33">Face recognition with Principal Component Analysis</text>
+<text x="600" y="266" font-size="18" text-anchor="middle" fill="#55506e">PCA from scratch in NumPy: SVD, a face space and nearest-neighbour matching</text>
+<rect x="273" y="300" width="82" height="36" rx="18" fill="rgba(255,255,255,.7)" stroke="rgba(124,58,237,.25)"/><text x="314" y="323" font-size="15" fill="#1e1b33" text-anchor="middle">Python</text><rect x="365" y="300" width="83" height="36" rx="18" fill="rgba(255,255,255,.7)" stroke="rgba(124,58,237,.25)"/><text x="407" y="323" font-size="15" fill="#1e1b33" text-anchor="middle">NumPy</text><rect x="458" y="300" width="60" height="36" rx="18" fill="rgba(255,255,255,.7)" stroke="rgba(124,58,237,.25)"/><text x="488" y="323" font-size="15" fill="#1e1b33" text-anchor="middle">PCA</text><rect x="528" y="300" width="61" height="36" rx="18" fill="rgba(255,255,255,.7)" stroke="rgba(124,58,237,.25)"/><text x="559" y="323" font-size="15" fill="#1e1b33" text-anchor="middle">SVD</text><rect x="599" y="300" width="91" height="36" rx="18" fill="rgba(255,255,255,.7)" stroke="rgba(124,58,237,.25)"/><text x="645" y="323" font-size="15" fill="#1e1b33" text-anchor="middle">OpenCV</text><rect x="700" y="300" width="112" height="36" rx="18" fill="rgba(255,255,255,.7)" stroke="rgba(124,58,237,.25)"/><text x="756" y="323" font-size="15" fill="#1e1b33" text-anchor="middle">scikit-learn</text><rect x="822" y="300" width="105" height="36" rx="18" fill="rgba(255,255,255,.7)" stroke="rgba(124,58,237,.25)"/><text x="875" y="323" font-size="15" fill="#1e1b33" text-anchor="middle">Matplotlib</text></g><rect x=".5" y=".5" width="1199" height="399" rx="27.5" fill="none" stroke="rgba(124,58,237,.25)"/></svg>
